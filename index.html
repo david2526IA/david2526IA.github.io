@@ -86,6 +86,10 @@ code { font-family: var(--mono); font-size: .85em; }
 .open::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, rgba(10, 10, 11, .84) 30%, rgba(10, 10, 11, 0) 52%); }
 .open .in { position: relative; z-index: 2; min-height: 570px; display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(1.3rem, 3.2vw, 2.8rem) 3.6rem; pointer-events: none; }
 .open .in > div { max-width: min(540px, 52%); pointer-events: auto; }
+.open .who { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+.open .who a { font-family: var(--mono); font-size: .76rem; padding: .55rem 1rem; border: 1px solid var(--line-2); color: var(--ink); background: rgba(10, 10, 11, .6); transition: border-color .2s, transform .2s; }
+.open .who a:hover { border-color: var(--brass-hi); transform: translateY(-2px); }
+.open .who a.main { background: var(--brass-hi); border-color: var(--brass-hi); color: #0a0a0b; }
 .open .flowcap { position: absolute; z-index: 2; right: clamp(1.3rem, 3.2vw, 2.8rem); bottom: .9rem; max-width: 460px; text-align: right; font-family: var(--mono); font-size: .62rem; line-height: 1.7; color: var(--muted); }
 .open .flowcap b { color: var(--brass-hi); font-weight: 500; }
 .open .kick { font-family: var(--mono); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
@@ -301,6 +305,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       <a href="#stack"><i>07</i> Stack</a>
     </nav>
     <div class="out">
+      <a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn <em>↗</em></a>
       <a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub <em>↗</em></a>
       <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face <em>↗</em></a>
       <a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab <em>↗</em></a>
@@ -315,6 +320,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
           <div class="kick"><b>IA aplicada</b> robótica física · modelos abiertos · local-first</div>
           <h2>Sistemas de IA que acaban <em>sobre un robot</em></h2>
           <p class="sub">Datos, entrenamiento, evaluación y puesta en marcha. Políticas aprendidas con LeRobot, simulación y sim-to-real, visión artificial y LLM locales con RAG y fine-tuning.</p>
+          <div class="who"><a class="main" href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </div>
       <canvas id="flow" role="img" aria-label="Animación: muestras de ruido que se ordenan en trayectorias de acción que rodean un obstáculo hasta un objetivo"></canvas>
@@ -612,6 +618,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
             <p>Trabajo en robótica aprendida, simulación, visión aplicada y sistemas de IA local-first dentro de Bravo Robots, y publico en abierto los modelos, los datasets y los protocolos de evaluación.</p>
           </div>
           <div class="ctalinks">
+            <a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn <span>David Falcón Pérez ↗</span></a>
             <a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub <span>david2526IA ↗</span></a>
             <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face <span>BravoRobots ↗</span></a>
             <a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab <span>Bravo Robots ↗</span></a>
