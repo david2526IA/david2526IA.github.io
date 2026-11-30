@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="David Falcón Pérez. IA aplicada y robótica física: aprendizaje robótico, simulación, visión, modelos locales y RAG.">
+<link rel="canonical" href="https://david2526ia.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://david2526ia.github.io/">
+<meta property="og:title" content="David Falcón Pérez · IA y robótica">
+<meta property="og:description" content="David Falcón Pérez. IA aplicada y robótica física: aprendizaje robótico, simulación, visión, modelos locales y RAG.">
+<meta property="og:image" content="https://david2526ia.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>David Falcón Pérez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* Layout: expediente de laboratorio — raíl fijo de identidad a la izquierda y, a la derecha, cada proyecto
+   como una plancha: el medio a toda anchura y debajo una barra de tres columnas con ficha, texto y datos.
+   Negro cálido, hueso y latón. Tema único oscuro, elegido a propósito. */
+:root {
+  --bg: #0a0a0b;
+  --bg-2: #101011;
+  --tile: #141415;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .18);
+  --ink: #f6f4f1;
+  --ink-2: #c3beb6;
+  --muted: #8a847a;
+  --brass: #c98a2e;
+  --brass-hi: #e9a93f;
+  --brass-deep: #3a2608;
+  --glow: rgba(233, 169, 63, .28);
+  --display: "Chivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink-2); font-family: var(--body); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--display); font-weight: 900; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
+p { margin: 0; }
+figure { margin: 0; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+code { font-family: var(--mono); font-size: .85em; }
+:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+
+/* ---------- ARMAZÓN ---------- */
+.shell { display: grid; grid-template-columns: 262px minmax(0, 1fr); }
+.rail {
+  position: sticky; align-self: start; top: 0; min-height: 100vh;
+  border-right: 1px solid var(--line); background: linear-gradient(180deg, var(--bg-2), var(--bg) 55%);
+  padding: calc(env(safe-area-inset-top, 0px) + 2.2rem) 1.6rem 2rem max(1.6rem, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.rail .badge { font-family: var(--mono); font-size: .61rem; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-hi); }
+.rail h1 { font-size: 1.85rem; text-transform: uppercase; margin-top: .5rem; }
+.rail h1 span { display: block; color: transparent; -webkit-text-stroke: 1px var(--brass-hi); }
+.rail .role { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+.rail nav { display: flex; flex-direction: column; margin-top: auto; }
+.rail nav a { font-family: var(--mono); font-size: .73rem; color: var(--muted); padding: .4rem 0 .4rem .85rem; border-left: 2px solid var(--line); transition: color .18s, border-color .18s, padding-left .18s; display: flex; gap: .6rem; }
+.rail nav a i { font-style: normal; font-size: .61rem; opacity: .5; }
+.rail nav a:hover { color: var(--ink); border-left-color: var(--line-2); padding-left: 1.05rem; }
+.rail nav a.on { color: var(--ink); border-left-color: var(--brass); }
+.rail .out { display: flex; flex-direction: column; gap: .3rem; font-family: var(--mono); font-size: .72rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.rail .out a { color: var(--ink-2); display: flex; justify-content: space-between; transition: color .18s; }
+.rail .out a:hover { color: var(--brass-hi); }
+.rail .out a em { font-style: normal; color: var(--muted); }
+
+.pane { min-width: 0; }
+.pad { max-width: 1240px; padding: 0 clamp(1.3rem, 3.2vw, 2.8rem); padding-right: max(clamp(1.3rem, 3.2vw, 2.8rem), env(safe-area-inset-right, 0px)); }
+#progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none; }
+#progress i { display: block; height: 100%; width: 0; background: var(--brass-hi); }
+
+/* ---------- PORTADA ---------- */
+.open { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(90% 130% at 72% 42%, #1d1608 0%, var(--bg) 66%); }
+.open canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.open::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, rgba(10, 10, 11, .84) 30%, rgba(10, 10, 11, 0) 52%); }
+.open .in { position: relative; z-index: 2; min-height: 570px; display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(1.3rem, 3.2vw, 2.8rem) 3.6rem; pointer-events: none; }
+.open .in > div { max-width: min(540px, 52%); pointer-events: auto; }
+.open .flowcap { position: absolute; z-index: 2; right: clamp(1.3rem, 3.2vw, 2.8rem); bottom: .9rem; max-width: 460px; text-align: right; font-family: var(--mono); font-size: .62rem; line-height: 1.7; color: var(--muted); }
+.open .flowcap b { color: var(--brass-hi); font-weight: 500; }
+.open .kick { font-family: var(--mono); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.open .kick b { background: var(--brass-hi); color: #0a0a0b; font-weight: 500; padding: .14rem .5rem; letter-spacing: .12em; }
+.open h2 { font-size: clamp(2.1rem, 4.3vw, 3.7rem); text-transform: uppercase; margin-top: 1.3rem; max-width: 17ch; }
+.open h2 em { font-style: normal; color: var(--brass-hi); }
+.open .sub { margin-top: 1.2rem; max-width: 52ch; color: var(--ink-2); font-size: 1rem; }
+
+.kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.kpi div { background: var(--bg); padding: 1.05rem clamp(1rem, 2.2vw, 1.6rem); }
+.kpi .n { font-family: var(--display); font-weight: 900; font-size: clamp(1.6rem, 4.2vw, 2.6rem); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.kpi .l { display: block; font-family: var(--mono); font-size: .59rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-hi); margin-top: .5rem; }
+
+/* ---------- SECCIONES ---------- */
+section { padding-block: 3.4rem; scroll-margin-top: 1rem; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: none; }
+.sh { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+.sh .ix { font-family: var(--mono); font-size: .65rem; color: var(--brass-hi); letter-spacing: .1em; }
+.sh h2 { font-size: clamp(1.5rem, 3.6vw, 2.3rem); text-transform: uppercase; }
+.sh::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.lede { color: var(--muted); max-width: 62ch; }
+.prose { max-width: 62ch; }
+.prose p + p { margin-top: .95rem; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr); gap: 2rem; align-items: start; }
+
+/* ---------- PLANCHAS DE PROYECTO ---------- */
+.plate { border: 1px solid var(--line); background: var(--tile); margin-bottom: 1.3rem; transition: border-color .25s, box-shadow .25s; }
+.plate:hover { border-color: var(--line-2); box-shadow: 0 24px 60px -40px var(--glow); }
+.media { position: relative; overflow: hidden; background: #000; border-bottom: 1px solid var(--line); }
+.media > img, .media > video { width: 100%; display: block; }
+.media .badge {
+  position: absolute; top: .9rem; left: .9rem; z-index: 2;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(10, 10, 11, .78); border: 1px solid var(--line-2); color: var(--ink); padding: .22rem .55rem;
+  backdrop-filter: blur(4px);
+}
+.media .live { color: var(--brass-hi); }
+.bar { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr) minmax(0, .8fr); }
+.bar > div { padding: 1.15rem 1.25rem; border-left: 1px solid var(--line); }
+.bar > div:first-child { border-left: none; }
+.bar .k { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-hi); }
+.bar h3 { font-size: 1.22rem; text-transform: uppercase; margin-top: .4rem; }
+.bar p { font-size: .9rem; color: var(--ink-2); }
+.bar .spec { font-family: var(--mono); font-size: .68rem; color: var(--muted); line-height: 1.9; }
+.bar .spec b { color: var(--ink-2); font-weight: 400; }
+.bar .go { display: inline-block; margin-top: .6rem; font-family: var(--mono); font-size: .7rem; color: var(--brass-hi); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.plate:hover .bar .go { border-bottom-color: var(--brass-hi); }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; }
+.duo .plate { margin-bottom: 0; display: flex; flex-direction: column; }
+.duo .bar { grid-template-columns: minmax(0, 1fr); flex: 1; }
+.duo .bar > div { border-left: none; border-top: 1px solid var(--line); }
+.duo .bar > div:first-child { border-top: none; }
+
+.pairmedia { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.pairmedia div { position: relative; background: #000; }
+.pairmedia img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pairmedia span { position: absolute; left: .5rem; bottom: .5rem; font-family: var(--mono); font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; background: var(--brass-hi); color: #0a0a0b; padding: .05rem .35rem; }
+.gridmedia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); }
+.gridmedia img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .35s, filter .35s; }
+.gridmedia img:hover { transform: scale(1.06); filter: brightness(1.12); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.trio > div { position: relative; background: #000; min-width: 0; overflow: hidden; }
+.trio img, .trio video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.trio > div:hover img, .trio > div:hover video { transform: scale(1.04); }
+.trio.wide img, .trio.wide video { aspect-ratio: 16 / 9; }
+.duom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.duom > div { position: relative; background: #000; min-width: 0; overflow: hidden; }
+.duom img, .duom video { width: 100%; height: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; }
+@media (max-width: 760px) { .duom { grid-template-columns: minmax(0, 1fr); } }
+.trio .tag, .duom .tag { position: absolute; left: .6rem; bottom: .6rem; font-family: var(--mono); font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10, 10, 11, .78); border: 1px solid var(--line-2); color: var(--ink); padding: .12rem .42rem; backdrop-filter: blur(4px); }
+@media (max-width: 760px) { .trio { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- ROBOTS ---------- */
+.robots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.rb { border: 1px solid var(--line); background: var(--tile); transition: border-color .25s, transform .3s, box-shadow .25s; }
+.rb:hover { border-color: var(--brass); transform: translateY(-3px); box-shadow: 0 22px 52px -38px var(--glow); }
+.rb .ph { overflow: hidden; background: #000; border-bottom: 1px solid var(--line); }
+.rb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.rb:hover img { transform: scale(1.05); }
+.rb .cap { padding: .9rem 1rem 1.05rem; }
+.rb .nm { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.02rem; letter-spacing: -.025em; color: var(--ink); }
+.rb .ds { font-family: var(--mono); font-size: .64rem; color: var(--muted); margin-top: .3rem; line-height: 1.65; }
+.credit { font-family: var(--mono); font-size: .63rem; color: var(--muted); line-height: 1.85; margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.credit a { border-bottom: 1px solid var(--line-2); }
+.credit a:hover { color: var(--ink-2); }
+
+/* ---------- PANELES Y TABLAS ---------- */
+.panel { border: 1px solid var(--line); background: var(--bg-2); }
+.panel .ph { font-family: var(--mono); font-size: .63rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: .8rem 1rem; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
+.panel .ph b { color: var(--brass-hi); font-weight: 500; }
+.quote { padding: 1.3rem; }
+.quote p { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.36; color: var(--ink); letter-spacing: -.02em; }
+.quote p em { font-style: normal; color: var(--brass-hi); }
+.quote .src { display: block; font-family: var(--mono); font-size: .61rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .9rem; }
+
+.tscroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .85rem; }
+th, td { text-align: left; padding: .56rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--mono); font-size: .61rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tbody tr { transition: background .16s; }
+tbody tr:hover { background: rgba(233, 169, 63, .08); }
+tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--brass-hi); }
+tbody tr:last-child td { border-bottom: none; }
+td.m { font-family: var(--mono); font-size: .78rem; color: var(--ink); white-space: nowrap; }
+td.m a:hover { color: var(--brass-hi); }
+td.num { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+td .dim { color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-bottom: 1.1rem; font-family: var(--mono); font-size: .7rem; }
+.filters button { background: none; border: none; padding: .2rem 0; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; font: inherit; text-transform: uppercase; letter-spacing: .08em; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--brass); }
+tr[hidden] { display: none; }
+
+.bars { padding: 1.1rem 1rem; display: flex; flex-direction: column; gap: .62rem; }
+.row { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 42px; gap: .85rem; align-items: center; }
+.row .nm { font-family: var(--mono); font-size: .71rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .tr { height: 12px; background: #17171a; border: 1px solid var(--line); }
+.row .fl { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brass-deep), var(--brass)); transition: width 1s cubic-bezier(.22, 1, .36, 1); }
+.row:first-child .fl { background: linear-gradient(90deg, var(--brass), var(--brass-hi)); }
+.row .vl { font-family: var(--mono); font-size: .73rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.panel .fo { padding: .2rem 1rem 1rem; font-size: .79rem; color: var(--muted); }
+
+/* ---------- TALLERES ---------- */
+.ws { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.6rem; }
+.wsi { background: var(--bg); padding: 1.15rem; transition: background .2s; }
+.wsi:hover { background: var(--bg-2); }
+.wsi .k { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-hi); }
+.wsi h3 { font-size: .96rem; margin-top: .4rem; letter-spacing: -.015em; }
+.wsi p { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.ev { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.4rem; padding-block: 1.15rem; border-top: 1px solid var(--line); transition: background .18s; }
+.ev:hover { background: var(--bg-2); }
+.ev .when { font-family: var(--display); font-weight: 900; font-size: .98rem; color: var(--brass-hi); letter-spacing: -.02em; }
+.ev .where { font-family: var(--mono); font-size: .65rem; color: var(--muted); margin-top: .2rem; }
+.ev h3 { font-size: 1.08rem; letter-spacing: -.02em; }
+.ev p { color: var(--muted); font-size: .88rem; margin-top: .3rem; max-width: 64ch; }
+.ask { font-family: var(--mono); font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-hi); border: 1px solid var(--brass); padding: .04rem .38rem; margin-left: .5rem; white-space: nowrap; vertical-align: middle; }
+
+/* ---------- STACK Y CIERRE ---------- */
+.stk { display: grid; grid-template-columns: 142px minmax(0, 1fr); }
+.stk dt { font-family: var(--mono); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-hi); padding-block: .66rem; border-top: 1px solid var(--line); }
+.stk dd { margin: 0; padding-block: .66rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .87rem; }
+.stk dt:first-of-type, .stk dd:first-of-type { border-top: none; }
+
+.cta { border: 1px solid var(--line); background: radial-gradient(120% 180% at 88% 8%, #1c1407 0%, var(--bg-2) 55%); padding: clamp(1.6rem, 3.6vw, 2.6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); gap: 2rem; align-items: end; }
+.cta h2 { font-size: clamp(1.7rem, 4.2vw, 2.8rem); text-transform: uppercase; max-width: 15ch; }
+.cta h2 i { font-style: normal; color: transparent; -webkit-text-stroke: 1.2px var(--brass-hi); }
+.cta p { color: var(--muted); margin-top: .9rem; max-width: 44ch; }
+.ctalinks { display: flex; flex-direction: column; font-family: var(--mono); font-size: .77rem; }
+.ctalinks a { border-top: 1px solid var(--line); padding-block: .7rem; display: flex; justify-content: space-between; gap: 1rem; transition: color .18s, padding-left .18s; }
+.ctalinks a:hover { color: var(--brass-hi); padding-left: .45rem; }
+.ctalinks a span { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-family: var(--mono); font-size: .64rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; justify-content: space-between; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (max-width: 1100px) { .robots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 920px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; border-right: none; border-bottom: 1px solid var(--line);
+    padding: calc(env(safe-area-inset-top, 0px) + 1rem) max(1.3rem, env(safe-area-inset-right, 0px)) 1rem max(1.3rem, env(safe-area-inset-left, 0px)); }
+  .rail h1 { font-size: 1.3rem; margin-top: 0; }
+  .rail h1 span { display: inline; }
+  .rail .role, .rail .out { display: none; }
+  .rail nav { flex-direction: row; margin: 0; overflow-x: auto; gap: .2rem; width: 100%; scrollbar-width: none; }
+  .rail nav::-webkit-scrollbar { display: none; }
+  .rail nav a { border-left: none; border-bottom: 2px solid var(--line); padding: .3rem .65rem; }
+  .rail nav a i { display: none; }
+  .rail nav a:hover { padding-left: .65rem; }
+  .rail nav a.on { border-left-color: transparent; border-bottom-color: var(--brass); }
+  .two, .cta, .duo { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .open::after { display: none; }
+  .open .in { min-height: 0; padding-bottom: .6rem; }
+  .open .in > div { max-width: none; }
+  .open canvas { position: static; height: 330px; }
+  .open .flowcap { position: static; text-align: left; max-width: none; padding: 0 1.3rem 1.2rem; }
+  .bar { grid-template-columns: minmax(0, 1fr); }
+  .bar > div { border-left: none; border-top: 1px solid var(--line); }
+  .bar > div:first-child { border-top: none; }
+}
+@media (max-width: 620px) {
+  .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .robots { grid-template-columns: minmax(0, 1fr); }
+  .ev { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .stk { grid-template-columns: minmax(0, 1fr); }
+  .stk dd { border-top: none; padding-top: 0; }
+  .row { grid-template-columns: minmax(0, 1fr) 40px; }
+  .row .tr { grid-column: 1 / -1; }
+  section { padding-block: 2.4rem; }
+}
+</style>
+
+</head>
+<body>
+<div id="progress"><i></i></div>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div>
+      <div class="badge">Bravo Robots</div>
+      <h1>David Falcón<span>Pérez</span></h1>
+    </div>
+    <p class="role">Desarrollador de IA y robótica en Bravo Robots. Investigación en aprendizaje robótico y simulación, modelos locales y agentes. Talleres y mentoría en hackathons con la empresa.</p>
+    <nav aria-label="Secciones">
+      <a href="#portada"><i>00</i> Portada</a>
+      <a href="#perfil"><i>01</i> Perfil</a>
+      <a href="#trabajo"><i>02</i> Trabajo</a>
+      <a href="#robots"><i>03</i> Robots</a>
+      <a href="#repos"><i>04</i> Repositorios</a>
+      <a href="#abierto"><i>05</i> Open source</a>
+      <a href="#talleres"><i>06</i> Talleres</a>
+      <a href="#stack"><i>07</i> Stack</a>
+    </nav>
+    <div class="out">
+      <a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub <em>↗</em></a>
+      <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face <em>↗</em></a>
+      <a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab <em>↗</em></a>
+    </div>
+  </aside>
+
+  <main class="pane">
+
+    <header class="open" id="portada">
+      <div class="in">
+        <div>
+          <div class="kick"><b>IA aplicada</b> robótica física · modelos abiertos · local-first</div>
+          <h2>Sistemas de IA que acaban <em>sobre un robot</em></h2>
+          <p class="sub">Datos, entrenamiento, evaluación y puesta en marcha. Políticas aprendidas con LeRobot, simulación y sim-to-real, visión artificial y LLM locales con RAG y fine-tuning.</p>
+        </div>
+      </div>
+      <canvas id="flow" role="img" aria-label="Animación: muestras de ruido que se ordenan en trayectorias de acción que rodean un obstáculo hasta un objetivo"></canvas>
+      <p class="flowcap"><b>Del ruido a la acción.</b> Ilustración de flow matching, la idea que usan políticas como SmolVLA. Mueve el cursor para cambiar el objetivo.</p>
+    </header>
+
+    <div class="kpi">
+      <div><div class="n">38</div><span class="l">Repos propios en GitHub</span></div>
+      <div><div class="n">33</div><span class="l">Modelos en Bravo Robots</span></div>
+      <div><div class="n">43</div><span class="l">Datasets en Bravo Robots</span></div>
+      <div><div class="n">3</div><span class="l">Apps de Reachy Mini</span></div>
+    </div>
+
+    <div class="pad">
+
+      <section id="perfil">
+        <div class="sh"><span class="ix">01</span><h2>Perfil</h2></div>
+        <div class="two">
+          <div class="prose">
+            <p>Desarrollo sistemas de inteligencia artificial que acaban funcionando sobre hardware real, y me ocupo del proyecto entero: definir el problema, recoger los datos y controlar su calidad, entrenar, evaluar, integrar con el robot y ponerlo en marcha. Trabajo sobre plataformas abiertas, y el laboratorio es donde mejor estoy.</p>
+            <p>La investigación ocupa buena parte del trabajo, y dentro de ella me interesa sobre todo la <strong>simulación</strong>: gemelos digitales, entornos donde una política se mide cientos de veces antes de tocar el robot, y el paso a la realidad con los límites comprobados. El protocolo de evaluación se publica junto al modelo.</p>
+            <p>En modelos de lenguaje trabajo <strong>local-first</strong>: modelos locales, IA agéntica, sistemas propios con RAG y fine-tuning sobre modelos abiertos, con la recuperación medida en vez de estimada. Lo mismo aplico a la voz y al diálogo en robots sociales.</p>
+          </div>
+          <div class="panel quote">
+            <p>Una demo o una herramienta de análisis no se presenta como un <em>sistema de control</em> ni como una certificación de seguridad. Los límites operativos van escritos.</p>
+            <span class="src">Criterio del portfolio</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="trabajo">
+        <div class="sh"><span class="ix">02</span><h2>Trabajo</h2></div>
+        <p class="lede" style="margin-bottom:1.5rem">Cada proyecto con su material: vídeo de simulación, figuras de evaluación y muestras de dataset.</p>
+
+        <article class="plate">
+          <div class="media">
+            <div class="trio wide">
+              <div><video src="img/oa-lift.mp4" autoplay muted loop playsinline preload="metadata" aria-label="OpenArm elevando objetos en paralelo en Isaac Lab"></video><span class="tag">Elevación</span></div>
+              <div><video src="img/oa-drawer.mp4" autoplay muted loop playsinline preload="metadata" aria-label="OpenArm abriendo cajones en paralelo en Isaac Lab"></video><span class="tag">Apertura de cajón</span></div>
+              <div><video src="img/oa-reach.mp4" autoplay muted loop playsinline preload="metadata" aria-label="OpenArm alcanzando objetivos en paralelo en Isaac Lab"></video><span class="tag">Alcance</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Visión · teleoperación · simulación</div><h3>OpenArm · Isaac Lab</h3></div>
+            <div><p>Parto de los entornos de aprendizaje por refuerzo de OpenArm publicados por Enactic y les añado una tarea de elevación con cámara RGB y de profundidad, un panel local de telemetría y la base para teleoperar con teclado o en VR (OpenXR), con tests y documentación. Los vídeos muestran las tareas originales.</p></div>
+            <div>
+              <div class="spec"><b>Base</b> Enactic, openarm_isaac_lab<br><b>Mi parte</b> visión, telemetría y teleoperación<br><b>Vídeos</b> de Enactic</div>
+              <a class="go" href="https://github.com/david2526IA/openarm-isaac-rl-teleop" target="_blank" rel="noopener">Repositorio ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="duom">
+              <div><video src="img/md-search.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Robot MicroDuck buscando un objeto en una sala simulada en MuJoCo"></video><span class="tag">Rollout en MuJoCo</span></div>
+              <div><img src="img/md-rollout.jpg" alt="Cuatro instantes de un rollout en MuJoCo con vista de la sala y cámara RGB del robot" loading="lazy"><span class="tag">Evaluación · 0, 20, 40 y 65 s</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">PPO · benchmark reproducible</div><h3>MicroDuck Object Search</h3></div>
+            <div><p>Búsqueda de objetos en interiores con un supervisor PPO propio y evaluación de cuerpo completo en MuJoCo, sobre una sala modelada en Blender. La locomoción reutiliza una marcha entrenada en un taller y políticas de Pollen Robotics. El protocolo de evaluación se publica junto a los modelos ONNX para que cualquiera pueda repetirlo.</p></div>
+            <div>
+              <div class="spec"><b>Simulador</b> MuJoCo<br><b>Algoritmo</b> PPO<br><b>Formato</b> ONNX<br><b>Código</b> Apache 2.0<br><b>Mallas</b> Pollen, CC BY-NC-SA 4.0</div>
+              <a class="go" href="https://github.com/david2526IA/microduck-indoor-object-search-rl" target="_blank" rel="noopener">Repositorio ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <span class="badge live">● Lo que ve el robot</span>
+            <div class="trio">
+              <div><video src="img/lab-pickplace.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Cámara a ras de mesa en el laboratorio mientras la pinza maneja un cubo azul sobre una pieza blanca"></video><span class="tag">Laboratorio · pick and place</span></div>
+              <div><img src="img/cam-1.jpg" alt="Cámara de la pinza: bloque de madera entre los dedos, sobre un panel perforado y junto a una papelera verde" loading="lazy"><span class="tag">Pinza · evaluación</span></div>
+              <div><img src="img/cam-2.jpg" alt="Cámara de la pinza acercándose al bloque de madera junto a la papelera verde" loading="lazy"><span class="tag">Pinza · evaluación</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Percepción · datos reales</div><h3>Lo que ve el robot</h3></div>
+            <div><p>Material de datasets de teleoperación y evaluación publicados en Bravo Robots: la cámara de la pinza sobre un panel perforado con un bloque de madera y una papelera verde, y una cámara a ras de mesa en el laboratorio mientras la pinza maneja un cubo azul. Es la entrada con la que se entrenan y se evalúan las políticas.</p></div>
+            <div>
+              <div class="spec"><b>Datasets</b> eval_modelo_feria_ta9<br>y pick_and_place<br><b>Formato</b> LeRobot<br><b>Cámara</b> 640 × 480</div>
+              <a class="go" href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="duo">
+          <article class="plate">
+            <div class="media">
+              <span class="badge">Astro Reachy</span>
+              <img src="img/astro-reachy.jpg" alt="Logotipo de Astro Reachy: Reachy Mini con la Tierra como cuerpo, sobre una nebulosa" loading="lazy">
+            </div>
+            <div class="bar">
+              <div><div class="k">Robótica social · educación</div><h3>Astro Reachy</h3></div>
+              <div><p>El niño enseña una tarjeta al robot y Reachy Mini reconoce el planeta y lo cuenta: visión, voz y movimiento en una interacción pensada para un aula. Diez cuerpos del Sistema Solar, publicado como app instalable del ecosistema Reachy.</p>
+                <a class="go" href="https://github.com/david2526IA/astro-reachy" target="_blank" rel="noopener">Repositorio ↗</a></div>
+            </div>
+          </article>
+          <article class="plate">
+            <div class="media">
+              <span class="badge">Dataset auditado</span>
+              <div class="gridmedia">
+                <img src="img/arch-1.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-2.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-3.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-4.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-5.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-6.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-7.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+                <img src="img/arch-8.jpg" alt="Pieza del dataset arqueológico" loading="lazy">
+              </div>
+            </div>
+            <div class="bar">
+              <div><div class="k">Visión · calidad de datos</div><h3>ArchaeoSort</h3></div>
+              <div><p>Herramienta propia para construir, validar y auditar datasets de visión antes de entrenar: duplicados, nitidez, brillo, partición reproducible y registro de procedencia. Muestras del conjunto base ArchaeoMind Images (Kaggle, CC0).</p>
+                <a class="go" href="https://github.com/david2526IA/archaeosort-dataset-builder" target="_blank" rel="noopener">Repositorio ↗</a></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="plate" style="margin-top:1.3rem">
+          <div class="bar">
+            <div>
+              <div class="k">Visión artificial</div><h3>VisionInspect</h3>
+              <a class="go" href="https://github.com/david2526IA/visioninspect" target="_blank" rel="noopener">Repositorio ↗</a>
+            </div>
+            <div><p>Inspección explicable de superficies: la evidencia visual acompaña al resultado en vez de devolver solo una puntuación. Al lado, el par de referencia con el que se valida el detector: la misma superficie limpia y con defecto.</p></div>
+            <div style="padding:0">
+              <div class="pairmedia">
+                <div><img src="img/vi2-clean.png" alt="Muestra de superficie sin defecto"><span>limpio</span></div>
+                <div><img src="img/vi2-scratch.png" alt="Muestra de superficie con arañazo"><span>defecto</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="robots">
+        <div class="sh"><span class="ix">03</span><h2>Robots</h2></div>
+        <p class="lede" style="margin-bottom:1.5rem">Plataformas abiertas y brazos de laboratorio sobre los que teleopero, grabo datasets, entreno políticas y pongo en marcha.</p>
+        <div class="robots">
+          <figure class="rb">
+            <div class="ph"><img src="img/rb-reachymini.jpg" alt="Reachy Mini, robot social de sobremesa de Pollen Robotics" loading="lazy"></div>
+            <figcaption class="cap"><div class="nm">Reachy Mini</div><div class="ds">Robot social de sobremesa.<br>Voz, visión y apps publicadas.</div></figcaption>
+          </figure>
+          <figure class="rb">
+            <div class="ph"><img src="img/rb-so101.jpg" alt="Brazo seguidor SO-101 con la pinza abierta, impreso en 3D" loading="lazy"></div>
+            <figcaption class="cap"><div class="nm">SO-101</div><div class="ds">Brazo seguidor de LeRobot.<br>Teleoperación y políticas ACT.</div></figcaption>
+          </figure>
+          <figure class="rb">
+            <div class="ph"><img src="img/rb-lekiwi-full.jpg" alt="LeKiwi: brazo sobre una base móvil con ruedas omnidireccionales" loading="lazy"></div>
+            <figcaption class="cap"><div class="nm">LeKiwi</div><div class="ds">Base móvil omnidireccional.<br>Manipulación en movimiento.</div></figcaption>
+          </figure>
+          <figure class="rb">
+            <div class="ph"><img src="img/rb-openarm.jpg" alt="Antebrazos y garras de OpenArm junto a la base y el pulsador de emergencia" loading="lazy"></div>
+            <figcaption class="cap"><div class="nm">OpenArm</div><div class="ds">Bimanual de código abierto.<br>Visión y teleoperación en simulación.</div></figcaption>
+          </figure>
+        </div>
+        <p class="credit">
+          Reachy Mini: imagen oficial de Pollen Robotics. El resto, de los proyectos abiertos de cada plataforma:
+          <a href="https://github.com/TheRobotStudio/SO-ARM100" target="_blank" rel="noopener">SO-ARM100</a>,
+          <a href="https://github.com/SIGRobotics-UIUC/LeKiwi" target="_blank" rel="noopener">LeKiwi</a> y
+          <a href="https://github.com/enactic/openarm" target="_blank" rel="noopener">OpenArm</a>, Apache 2.0.
+          Trabajo además con Franka, reBot Arm B601, XLeRobot y MicroDuck.
+        </p>
+      </section>
+
+      <section id="repos">
+        <div class="sh"><span class="ix">04</span><h2>Repositorios</h2></div>
+        <div class="filters" role="group" aria-label="Filtrar por área">
+          <button type="button" data-f="all" aria-pressed="true">Todos</button>
+          <button type="button" data-f="rob" aria-pressed="false">Robótica</button>
+          <button type="button" data-f="llm" aria-pressed="false">LLM y RAG</button>
+          <button type="button" data-f="vis" aria-pressed="false">Visión</button>
+          <button type="button" data-f="dat" aria-pressed="false">Datos</button>
+        </div>
+        <div class="panel">
+          <div class="ph"><span>github.com/david2526IA</span><b>18 proyectos propios</b></div>
+          <div class="tscroll">
+            <table>
+              <thead><tr><th>Proyecto</th><th>Qué hace</th><th>Tecnologías</th><th>Licencia</th></tr></thead>
+              <tbody id="repotable">
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/robot-trajectory-guard" target="_blank" rel="noopener">robot-trajectory-guard</a></td><td>Valida trayectorias articulares offline antes de llegar al hardware.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/vision-guided-manipulation" target="_blank" rel="noopener">vision-guided-manipulation</a></td><td>Visión y planificación de agarre 2D con seguridad, validada en simulación.</td><td class="dim">OpenCV</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/workcell-layout-checker" target="_blank" rel="noopener">workcell-layout-checker</a></td><td>Comprobación explicable de separaciones en layouts de células robóticas.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/microduck-rl-benchmark" target="_blank" rel="noopener">microduck-rl-benchmark</a></td><td>Protocolo reproducible y basado en evidencia para benchmarks de RL.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/xlerobot-digital-twin" target="_blank" rel="noopener">xlerobot-digital-twin</a></td><td>Gemelo digital sobre los CAD oficiales de XLeRobot 0.4, con capa de seguridad.</td><td class="dim">Python</td><td class="dim">—</td></tr>
+                <tr data-c="llm"><td class="m"><a href="https://github.com/david2526IA/localdocs" target="_blank" rel="noopener">localdocs</a></td><td>Búsqueda documental privada y local que responde con las fuentes a la vista.</td><td class="dim">RAG, FastAPI</td><td class="dim">MIT</td></tr>
+                <tr data-c="llm"><td class="m"><a href="https://github.com/david2526IA/rag-eval-lite" target="_blank" rel="noopener">rag-eval-lite</a></td><td>Evaluación reproducible de recuperación con Recall@k y MRR@k.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="llm"><td class="m"><a href="https://huggingface.co/spaces/BravoRobots/lexia" target="_blank" rel="noopener">lexia</a></td><td>Asistente jurídico por voz para Reachy Mini, local y trazable.</td><td class="dim">Voz, local</td><td class="dim">HF Space</td></tr>
+                <tr data-c="llm"><td class="m"><a href="https://github.com/david2526IA/prompt-hygiene" target="_blank" rel="noopener">prompt-hygiene</a></td><td>Revisión local de texto sensible antes de compartirlo con herramientas de IA.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="vis"><td class="m"><a href="https://github.com/david2526IA/visioninspect" target="_blank" rel="noopener">visioninspect</a></td><td>Inspección visual explicable de superficies para manufactura.</td><td class="dim">OpenCV</td><td class="dim">MIT</td></tr>
+                <tr data-c="vis"><td class="m"><a href="https://github.com/david2526IA/label-agreement" target="_blank" rel="noopener">label-agreement</a></td><td>Métricas de acuerdo entre anotadores como control previo al entrenamiento.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="vis"><td class="m"><a href="https://github.com/david2526IA/archaeosort-dataset-builder" target="_blank" rel="noopener">archaeosort-dataset-builder</a></td><td>Construcción, validación y auditoría reproducible de datasets de visión.</td><td class="dim">Python</td><td class="dim">—</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/factorypulse-orchestrator" target="_blank" rel="noopener">factorypulse-*</a></td><td>Diez repositorios que se ejecutan como un flujo único, de contratos a informes.</td><td class="dim">DuckDB</td><td class="dim">MIT</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/datalakehouse" target="_blank" rel="noopener">datalakehouse</a></td><td>Pipeline bronze/silver/gold que se ejecuta entero en local.</td><td class="dim">DuckDB</td><td class="dim">MIT</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/ml-drift-watch" target="_blank" rel="noopener">ml-drift-watch</a></td><td>Monitorización explicable de drift de datos mediante PSI.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/edge-telemetry-buffer" target="_blank" rel="noopener">edge-telemetry-buffer</a></td><td>Cola SQLite persistente para telemetría sin conexión.</td><td class="dim">SQLite</td><td class="dim">MIT</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/predictiveplant" target="_blank" rel="noopener">predictiveplant</a></td><td>Detección explicable de anomalías para telemetría industrial.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+                <tr data-c="dat"><td class="m"><a href="https://github.com/david2526IA/homepulse" target="_blank" rel="noopener">homepulse</a></td><td>Analítica local de consumo energético y previsión de demanda.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="abierto">
+        <div class="sh"><span class="ix">05</span><h2>Open source</h2></div>
+        <p class="lede" style="margin-bottom:1.5rem">En <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener" style="color:var(--brass-hi)">BravoRobots</a>, la organización del laboratorio en Hugging Face, se publican políticas entrenadas con LeRobot, datasets de teleoperación y apps para Reachy Mini. Las cifras son del conjunto de la organización.</p>
+
+        <div class="panel" style="margin-bottom:1.2rem">
+          <div class="ph"><span>Modelos y apps destacados</span><b>Bravo Robots</b></div>
+          <div class="tscroll">
+            <table>
+              <thead><tr><th>Recurso</th><th>Tipo</th><th>Notas</th><th style="text-align:right">Descargas</th></tr></thead>
+              <tbody>
+                <tr><td class="m">so101_fuse_act</td><td>Política ACT</td><td>Manipulación con el brazo SO-101 a partir de teleoperación.</td><td class="num">47</td></tr>
+                <tr><td class="m">nvidialab_smolvla_recogida</td><td>Política SmolVLA</td><td>Visión-lenguaje-acción para una tarea de recogida.</td><td class="num">8</td></tr>
+                <tr><td class="m">microduck-indoor-object-search-rl</td><td>PPO · ONNX</td><td>Búsqueda en interiores con benchmark publicado.</td><td class="num">—</td></tr>
+                <tr><td class="m">lexia · lexia-english</td><td>Apps Reachy Mini</td><td>Asistente jurídico por voz, instalable en el robot.</td><td class="num">—</td></tr>
+                <tr><td class="m">astro-reachy</td><td>App Reachy Mini</td><td>Experiencia educativa del Sistema Solar.</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><span>Datasets más descargados</span><b>24 nov 2026</b></div>
+          <div class="bars" id="bars">
+            <div class="row"><span class="nm">archaeosort-dataset-builder</span><span class="tr"><i class="fl" data-p="100"></i></span><span class="vl">160</span></div>
+            <div class="row"><span class="nm">nvidialab_recogida3</span><span class="tr"><i class="fl" data-p="96"></i></span><span class="vl">154</span></div>
+            <div class="row"><span class="nm">nvidialab_v1</span><span class="tr"><i class="fl" data-p="79"></i></span><span class="vl">126</span></div>
+            <div class="row"><span class="nm">nvidialab_recogida2</span><span class="tr"><i class="fl" data-p="71"></i></span><span class="vl">113</span></div>
+            <div class="row"><span class="nm">nvidialab_recogida</span><span class="tr"><i class="fl" data-p="65"></i></span><span class="vl">104</span></div>
+            <div class="row"><span class="nm">nvidialab_act_v1</span><span class="tr"><i class="fl" data-p="63"></i></span><span class="vl">101</span></div>
+          </div>
+          <p class="fo">Datasets de teleoperación en formato LeRobot, con vídeo y series temporales de articulaciones. Cifras de la API pública de Hugging Face.</p>
+        </div>
+      </section>
+
+      <section id="talleres">
+        <div class="sh"><span class="ix">06</span><h2>Talleres y hackathons</h2></div>
+        <div class="two">
+          <div class="prose">
+            <p>Con <strong>Bravo Robots</strong> doy talleres y workshops de IA, aprendizaje por refuerzo y robótica, y ejerzo de ponente y mentor en hackathons.</p>
+            <p>Las sesiones son con el robot encima de la mesa: los asistentes lo calibran, lo teleoperan, graban su propio dataset, entrenan una política y la ven repetir el gesto. En la mentoría de hackathon el trabajo es que un equipo no se atasque en lo de siempre: la cámara que no abre, el puerto serie, el dataset mal grabado, el entrenamiento que no converge porque las demostraciones son inconsistentes.</p>
+            <p>Lo que se graba y se entrena en esas sesiones es también de donde salen buena parte de los datasets y las políticas que están publicadas en abierto.</p>
+          </div>
+          <div class="panel quote">
+            <p>Formación y mentoría en <em>IA, aprendizaje por refuerzo y robótica</em>, con hardware abierto y modelos que se publican.</p>
+            <span class="src">Bravo Robots</span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.4rem">
+          <article class="ev">
+            <div><div class="when">OCT 2026</div><div class="where">23–25 · Robotory, Vitoria-Gasteiz</div></div>
+            <div><h3>Hackathon LeRobot · Robotekin<span class="ask">Mentor</span></h3><p>Mentor de los equipos en un hackathon de 48 horas para construir prototipos que aprenden por imitación humana con tecnología abierta: brazo LeRobot y framework de Hugging Face. Los datasets de teleoperación del evento se publicaron en abierto en Bravo Robots.</p></div>
+          </article>
+          <article class="ev">
+            <div><div class="when">JUL 2026</div><div class="where">23–26 · BEC, Bilbao</div></div>
+            <div><h3>Euskal Encounter 34<span class="ask">Ponente y mentor</span></h3><p>Hackathon dentro de la mayor party tecnológica del Estado, en la parte de IA y robótica.</p></div>
+          </article>
+          <article class="ev">
+            <div><div class="when">2026</div><div class="where">Upskill, Barcelona</div></div>
+            <div><h3>Taller de IA y robótica<span class="ask">Ponente</span></h3><p>Sesión práctica: modelos abiertos, aprendizaje por refuerzo aplicado a manipulación y puesta en marcha sobre robot real.</p></div>
+          </article>
+          <article class="ev">
+            <div><div class="when">2026</div><div class="where">Bravo Robots</div></div>
+            <div><h3>Laboratorio de manipulación</h3><p>Sesiones sobre pick and place, limpieza y recogida de objetos. De ahí salen la mayoría de los datasets y de las políticas ACT y SmolVLA publicadas.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="sh"><span class="ix">07</span><h2>Stack</h2></div>
+        <dl class="stk">
+          <dt>Aprendizaje</dt><dd>PyTorch · LeRobot · ACT · SmolVLA · PPO · fine-tuning de modelos abiertos · ONNX · Unsloth</dd>
+          <dt>LLM y agentes</dt><dd>Modelos locales · IA agéntica · RAG · llama.cpp · Hugging Face · evaluación de recuperación</dd>
+          <dt>Visión</dt><dd>OpenCV · YOLO · calidad y auditoría de datasets · acuerdo entre anotadores</dd>
+          <dt>Simulación</dt><dd>MuJoCo · NVIDIA Isaac Lab · Blender · gemelos digitales · sim-to-real</dd>
+          <dt>Robótica</dt><dd>ROS 2 · teleoperación · calibración · integración de sensores</dd>
+          <dt>Datos</dt><dd>Python · FastAPI · DuckDB · Parquet · PostgreSQL · SQLite · Spark · Apache Hadoop · AWS</dd>
+          <dt>Plataforma</dt><dd>Docker · Git · Ubuntu · MLOps · observabilidad · pruebas automatizadas</dd>
+          <dt>Industrial</dt><dd>TIA Portal · ABB RobotStudio y RAPID · AutoCAD · Fusion</dd>
+        </dl>
+      </section>
+
+      <section id="contacto">
+        <div class="cta">
+          <div>
+            <h2>Robots que funcionan <i>fuera</i> del laboratorio</h2>
+            <p>Trabajo en robótica aprendida, simulación, visión aplicada y sistemas de IA local-first dentro de Bravo Robots, y publico en abierto los modelos, los datasets y los protocolos de evaluación.</p>
+          </div>
+          <div class="ctalinks">
+            <a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub <span>david2526IA ↗</span></a>
+            <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face <span>BravoRobots ↗</span></a>
+            <a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab <span>Bravo Robots ↗</span></a>
+          </div>
+        </div>
+        <footer>
+          <span>David Falcón Pérez · IA aplicada y robótica física</span>
+          <span>Figuras de mis repositorios · cámaras de datasets de Bravo Robots · vídeos de Isaac Lab: Enactic (Apache 2.0) · mallas de MicroDuck: Pollen Robotics (CC BY-NC-SA 4.0) · fotos de hardware abierto</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pb = document.querySelector('#progress i');
+  var links = [].slice.call(document.querySelectorAll('.rail nav a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+  if (reduce) {
+    [].slice.call(document.querySelectorAll('video')).forEach(function (v) {
+      v.removeAttribute('autoplay'); v.setAttribute('controls', '');
+      try { v.pause(); } catch (e) {}
+    });
+  }
+
+  function onScroll() {
+    if (pb) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    }
+    var best = -1, bestTop = -Infinity, y = window.scrollY + 140;
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (s && s.offsetTop <= y && s.offsetTop > bestTop) { bestTop = s.offsetTop; best = i; }
+    }
+    links.forEach(function (a, i) { a.classList.toggle('on', i === best); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var fbtns = [].slice.call(document.querySelectorAll('.filters button'));
+  var rows = [].slice.call(document.querySelectorAll('#repotable tr'));
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      fbtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      rows.forEach(function (r) { r.hidden = !(f === 'all' || r.getAttribute('data-c') === f); });
+    });
+  });
+
+  function fill() {
+    [].slice.call(document.querySelectorAll('#bars .fl')).forEach(function (el) {
+      el.style.width = el.getAttribute('data-p') + '%';
+    });
+  }
+  if (reduce) { fill(); } else { setTimeout(fill, 220); }
+})();
+</script>
+<script id="flowjs">
+(function () {
+  var host = document.getElementById('portada');
+  var cv = document.getElementById('flow');
+  if (!host || !cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  if (!ctx) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var N = 72, K = 44, T = 9000, PITCH = 0.42;
+  var cp = Math.cos(PITCH), sp = Math.sin(PITCH), cosY = 1, sinY = 0;
+  var START = [-0.98, 0.3, 0];
+  var goal = [0.92, 0.26, 0.06], aim = [0.92, 0.26, 0.06];
+  var W = 0, H = 0, cx = 0, cy = 0, S = 0;
+  var set = [], cycle = -1, chosen = 0, pointer = false;
+
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function ease(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+
+  /* cada ciclo: muestras nuevas, repartidas en tres modos (izquierda, arriba, derecha) */
+  function build(c) {
+    var r = rng(c * 7919 + 17);
+    function g(s) { return Math.sqrt(-2 * Math.log(r() || 1e-6)) * Math.cos(6.28318 * r()) * s; }
+    set = [];
+    for (var i = 0; i < N; i++) {
+      var mode = (i % 3) - 1, noise = [];
+      for (var k = 0; k < K; k++) noise.push([g(0.52), 0.52 + g(0.24), g(0.38)]);
+      set.push({
+        c1: [-0.46 + g(0.06), (mode ? 0.36 : 1.0) + g(0.05), mode ? mode * 0.56 + g(0.06) : g(0.1)],
+        c2: [0.44 + g(0.06), (mode ? 0.34 : 0.96) + g(0.05), mode ? mode * 0.54 + g(0.06) : g(0.1)],
+        noise: noise
+      });
+    }
+    chosen = Math.floor(r() * N);
+    if (!pointer) aim = [0.84 + r() * 0.2, 0.16 + r() * 0.3, (r() - 0.5) * 0.3];
+  }
+
+  function size() {
+    var b = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    W = b.width; H = b.height;
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var wide = window.innerWidth > 920;
+    cx = W * (wide ? 0.705 : 0.5);
+    cy = H * (wide ? 0.68 : 0.72);
+    S = wide ? Math.min(W * 0.235, H * 0.5) : Math.min(W * 0.36, H * 0.58);
+  }
+
+  function P(x, y, z) {
+    var x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
+    var y2 = y * cp + z1 * sp, z2 = z1 * cp - y * sp;
+    var f = 3.6 / (3.6 + z2);
+    return [cx + x1 * S * f, cy - y2 * S * f, f];
+  }
+  function seg(a, b) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+  function bez(a, b, c, d, u) { var v = 1 - u; return v * v * v * a + 3 * v * v * u * b + 3 * v * u * u * c + u * u * u * d; }
+
+  function sample(tr, i, k, s) {
+    var u = k / (K - 1), n = tr.noise[k];
+    var q = ease(s * 1.45 - 0.45 * u), w = (1 - q) * q;
+    var tx = bez(START[0], tr.c1[0], tr.c2[0], goal[0], u);
+    var ty = bez(START[1], tr.c1[1], tr.c2[1], goal[1], u);
+    var tz = bez(START[2], tr.c1[2], tr.c2[2], goal[2], u);
+    return [
+      n[0] * (1 - q) + tx * q - n[2] * 0.7 * w,
+      n[1] * (1 - q) + ty * q + Math.sin(k * 0.4 + i) * 0.14 * w,
+      n[2] * (1 - q) + tz * q + n[0] * 0.5 * w,
+      q
+    ];
+  }
+
+  function box(x, y, z, w, h, d, color, lw) {
+    var v = [], i;
+    for (i = 0; i < 8; i++) v.push(P(x + (i & 1 ? w : -w) / 2, y + (i & 2 ? h : -h) / 2, z + (i & 4 ? d : -d) / 2));
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.beginPath();
+    [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(function (e) { seg(v[e[0]], v[e[1]]); });
+    ctx.stroke();
+  }
+
+  function draw(m) {
+    var s = m < 3200 ? ease(m / 3200) : (m < 7700 ? 1 : 1 - ease((m - 7700) / (T - 7700)));
+    var i, k, q, p, v;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (v = -7; v <= 7; v++) seg(P(v * 0.2, 0, -0.9), P(v * 0.2, 0, 0.9));
+    for (v = -5; v <= 5; v++) seg(P(-1.4, 0, v * 0.18), P(1.4, 0, v * 0.18));
+    ctx.stroke();
+
+    box(0, 0.26, 0, 0.26, 0.52, 0.34, 'rgba(246,244,241,0.38)', 1);
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = '#e9a93f';
+    for (i = 0; i < N; i++) {
+      var pts = [];
+      for (k = 0; k < K; k++) {
+        q = sample(set[i], i, k, s);
+        p = P(q[0], q[1], q[2]);
+        pts.push(p);
+        if (q[3] < 0.98) {
+          ctx.globalAlpha = 0.62 * (1 - q[3]) + 0.06;
+          var d = 1.9 * p[2];
+          ctx.fillRect(p[0] - d / 2, p[1] - d / 2, d, d);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(214,146,48,' + (0.26 * s * s).toFixed(3) + ')';
+      ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (k = 1; k < K; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+
+    /* trayectoria elegida y efector recorriéndola */
+    var h = clamp((m - 3200) / 500, 0, 1) * (m < 7700 ? 1 : clamp(1 - (m - 7700) / 300, 0, 1));
+    if (h > 0) {
+      var path = [];
+      for (k = 0; k < K; k++) { q = sample(set[chosen], chosen, k, 1); path.push(P(q[0], q[1], q[2])); }
+      ctx.globalAlpha = h; ctx.strokeStyle = '#ffd68c'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(233,169,63,0.9)'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(path[0][0], path[0][1]);
+      for (k = 1; k < K; k++) ctx.lineTo(path[k][0], path[k][1]);
+      ctx.stroke();
+      var at = ease((m - 3600) / 3600) * (K - 1), a = Math.floor(at), b = Math.min(a + 1, K - 1), f = at - a;
+      var ex = path[a][0] + (path[b][0] - path[a][0]) * f, ey = path[a][1] + (path[b][1] - path[a][1]) * f;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, 4.2, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(ex, ey, 10, 0, 6.2832); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+    }
+
+    box(goal[0], goal[1], goal[2], 0.13, 0.13, 0.13, '#e9a93f', 1.6);
+    var a0 = P(START[0], START[1], START[2]), g0 = P(goal[0], goal[1], goal[2]), o0 = P(0, 0.52, 0);
+    ctx.fillStyle = '#f6f4f1'; ctx.beginPath(); ctx.arc(a0[0], a0[1], 3.5, 0, 6.2832); ctx.fill();
+    ctx.font = '10px "JetBrains Mono", Consolas, monospace';
+    ctx.fillStyle = '#a49d92'; ctx.textAlign = 'center';
+    ctx.fillText('inicio', a0[0], a0[1] + 20);
+    ctx.fillText('objetivo', g0[0], g0[1] + 28);
+    ctx.fillText('obstáculo', o0[0], o0[1] - 14);
+    ctx.textAlign = 'right';
+    ctx.fillText('flow t = ' + s.toFixed(2), W - 22, 26);
+    ctx.fillText(N + ' muestras · ' + K + ' pasos', W - 22, 42);
+  }
+
+  function setYaw(v) { cosY = Math.cos(v); sinY = Math.sin(v); }
+
+  size();
+  if (reduce) {
+    build(0); goal = aim.slice(); setYaw(-0.32); draw(5600);
+    window.addEventListener('resize', function () { size(); setYaw(-0.32); draw(5600); });
+    return;
+  }
+
+  var start = null, visible = true, raf = 0;
+  function frame(now) {
+    raf = 0;
+    if (start === null) start = now - 3000;
+    var el = Math.max(0, now - start), c = Math.floor(el / T), m = el % T;
+    if (c !== cycle) { var first = cycle < 0; cycle = c; build(c); if (first) goal = aim.slice(); }
+    for (var j = 0; j < 3; j++) goal[j] += (aim[j] - goal[j]) * 0.06;
+    setYaw(-0.32 + 0.15 * Math.sin(el * 0.00017));
+    draw(m);
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+  host.addEventListener('pointermove', function (e) {
+    var b = cv.getBoundingClientRect();
+    var px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+    pointer = true;
+    aim = [clamp(0.95 + (px - 0.78) * 1.2, 0.6, 1.25), clamp(0.85 - py, 0.08, 0.75), aim[2]];
+  });
+  host.addEventListener('pointerleave', function () { pointer = false; });
+  window.addEventListener('resize', size);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    }).observe(host);
+  }
+  raf = requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
