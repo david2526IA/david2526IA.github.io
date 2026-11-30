@@ -161,6 +161,8 @@ section:first-of-type { border-top: none; }
 .duom > div { position: relative; background: #000; min-width: 0; overflow: hidden; }
 .duom img, .duom video { width: 100%; height: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; }
 @media (max-width: 760px) { .duom { grid-template-columns: minmax(0, 1fr); } }
+.duom.sim img, .duom.sim video { aspect-ratio: 16 / 9; }
+.duom.render img { aspect-ratio: 10 / 7; }
 .trio .tag, .duom .tag { position: absolute; left: .6rem; bottom: .6rem; font-family: var(--mono); font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10, 10, 11, .78); border: 1px solid var(--line-2); color: var(--ink); padding: .12rem .42rem; backdrop-filter: blur(4px); }
 @media (max-width: 760px) { .trio { grid-template-columns: minmax(0, 1fr); } }
 
@@ -298,11 +300,12 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       <a href="#portada"><i>00</i> Portada</a>
       <a href="#perfil"><i>01</i> Perfil</a>
       <a href="#trabajo"><i>02</i> Trabajo</a>
-      <a href="#robots"><i>03</i> Robots</a>
-      <a href="#repos"><i>04</i> Repositorios</a>
-      <a href="#abierto"><i>05</i> Open source</a>
-      <a href="#talleres"><i>06</i> Talleres</a>
-      <a href="#stack"><i>07</i> Stack</a>
+      <a href="#simulacion"><i>03</i> Simulación</a>
+      <a href="#robots"><i>04</i> Robots</a>
+      <a href="#repos"><i>05</i> Repositorios</a>
+      <a href="#abierto"><i>06</i> Open source</a>
+      <a href="#talleres"><i>07</i> Talleres</a>
+      <a href="#stack"><i>08</i> Stack</a>
     </nav>
     <div class="out">
       <a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn <em>↗</em></a>
@@ -460,8 +463,59 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
         </article>
       </section>
 
+      <section id="simulacion">
+        <div class="sh"><span class="ix">03</span><h2>Simulación</h2></div>
+        <p class="lede" style="margin-bottom:1.5rem">Donde paso buena parte del tiempo: modelar el robot, montar el escenario y medir las políticas antes de pensar en el hardware.</p>
+
+        <article class="plate">
+          <div class="media">
+            <div class="trio">
+              <div><img src="img/sim-gk-robot.jpg" alt="Render del robot trípode Dwarf Gekko con su sensor rojo" loading="lazy"><span class="tag">Modelo</span></div>
+              <div><video src="img/sim-gk-walk.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Dwarf Gekko caminando en MuJoCo"></video><span class="tag">Marcha</span></div>
+              <div><video src="img/sim-gk-roll.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Dwarf Gekko rodando en MuJoCo"></video><span class="tag">Rodadura</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Modelo paramétrico · RL en GPU</div><h3>Dwarf Gekko</h3></div>
+            <div><p>Robot trípode inspirado en el Dwarf Gekko de Metal Gear Solid 4: modelo paramétrico pensado para fabricarse, simulación en MuJoCo y políticas de marcha y rodadura entrenadas por refuerzo en GPU. Los vídeos son del modelo de estudio de 12 actuadores; nada está validado todavía en hardware.</p></div>
+            <div><div class="spec"><b>Marcha</b> 1,02 m en 10 s<br><b>Rodadura</b> 2,99 m en 6 s<br><b>Evaluación</b> 256 episodios, 0 % caídas<br><b>Repositorio</b> privado</div></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="duom render">
+              <div><img src="img/sim-xl-lab.jpg" alt="XLeRobot en un laboratorio simulado con banco de trabajo y estanterías" loading="lazy"><span class="tag">Laboratorio simulado</span></div>
+              <div><img src="img/sim-xl-cell.jpg" alt="Gemelo digital de XLeRobot frente a la mesa de manipulación" loading="lazy"><span class="tag">Celda de manipulación</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Gemelo digital · sim-to-real</div><h3>XLeRobot 0.4</h3></div>
+            <div><p>Gemelo digital construido a partir de los CAD oficiales: URDF, MuJoCo e Isaac Sim comparten las mallas, con 16 articulaciones y dos ruedas independientes. Encima, un laboratorio simulado para teleoperar con mando o teclado, grabar demostraciones y preparar entrenamientos PPO. El paso al robot físico está pendiente de calibración.</p></div>
+            <div><div class="spec"><b>Motores</b> MuJoCo, Isaac Sim<br><b>Escenario</b> CAD propio<br><b>Texturas</b> Poly Haven, CC0</div>
+              <a class="go" href="https://github.com/david2526IA/xlerobot-digital-twin" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="duom sim">
+              <div><video src="img/sim-md-explorer.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MicroDuck buscando una pelota azul entre obstáculos"></video><span class="tag">Explorador visual</span></div>
+              <div><video src="img/sim-md-goalie.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MicroDuck parando un disparo en una portería"></video><span class="tag">Portero</span></div>
+              <div><video src="img/sim-md-dock.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MicroDuck volviendo a su base guiado por un AprilTag"></video><span class="tag">Vuelta a la base</span></div>
+              <div><video src="img/sim-md-escort.mp4" autoplay muted loop playsinline preload="metadata" aria-label="MicroDuck siguiendo a un operador simulado"></video><span class="tag">Escolta de operador</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Misiones con visión · PPO</div><h3>MicroDuck</h3></div>
+            <div><p>Cuatro misiones con percepción desde la cámara del robot: buscar una pelota y detenerse sin tocarla, parar disparos como portero, volver a su base guiándose por un AprilTag y seguir a un operador cediendo el paso. Parte de la locomoción reutiliza políticas ya existentes, las mallas son de Pollen Robotics y los resultados son solo de simulación.</p></div>
+            <div><div class="spec"><b>Explorador</b> 46/48 (ref. visual 29/48)<br><b>Portero</b> 43/50 (reactivo 33/50)<br><b>Base</b> 16/16 posiciones nuevas<br><b>Escolta</b> 30/30 episodios<br><b>Repositorios</b> privados</div></div>
+          </div>
+        </article>
+      </section>
+
       <section id="robots">
-        <div class="sh"><span class="ix">03</span><h2>Robots</h2></div>
+        <div class="sh"><span class="ix">04</span><h2>Robots</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">Plataformas abiertas y brazos de laboratorio sobre los que teleopero, grabo datasets, entreno políticas y pongo en marcha.</p>
         <div class="robots">
           <figure class="rb">
@@ -491,7 +545,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="repos">
-        <div class="sh"><span class="ix">04</span><h2>Repositorios</h2></div>
+        <div class="sh"><span class="ix">05</span><h2>Repositorios</h2></div>
         <div class="filters" role="group" aria-label="Filtrar por área">
           <button type="button" data-f="all" aria-pressed="true">Todos</button>
           <button type="button" data-f="rob" aria-pressed="false">Robótica</button>
@@ -530,7 +584,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="abierto">
-        <div class="sh"><span class="ix">05</span><h2>Open source</h2></div>
+        <div class="sh"><span class="ix">06</span><h2>Open source</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">En <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener" style="color:var(--brass-hi)">BravoRobots</a>, la organización del laboratorio en Hugging Face, se publican políticas entrenadas con LeRobot, datasets de teleoperación y apps para Reachy Mini. Las cifras son del conjunto de la organización.</p>
 
         <div class="panel" style="margin-bottom:1.2rem">
@@ -564,7 +618,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="talleres">
-        <div class="sh"><span class="ix">06</span><h2>Talleres y hackathons</h2></div>
+        <div class="sh"><span class="ix">07</span><h2>Talleres y hackathons</h2></div>
         <div class="two">
           <div class="prose">
             <p>Con <strong>Bravo Robots</strong> doy talleres y workshops de IA, aprendizaje por refuerzo y robótica, y ejerzo de ponente y mentor en hackathons.</p>
@@ -598,7 +652,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="stack">
-        <div class="sh"><span class="ix">07</span><h2>Stack</h2></div>
+        <div class="sh"><span class="ix">08</span><h2>Stack</h2></div>
         <dl class="stk">
           <dt>Aprendizaje</dt><dd>PyTorch · LeRobot · ACT · SmolVLA · PPO · fine-tuning de modelos abiertos · ONNX · Unsloth</dd>
           <dt>LLM y agentes</dt><dd>Modelos locales · IA agéntica · RAG · llama.cpp · Hugging Face · evaluación de recuperación</dd>
@@ -626,7 +680,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
         </div>
         <footer>
           <span>David Falcón Pérez · IA aplicada y robótica física</span>
-          <span>Figuras de mis repositorios · cámaras de datasets de Bravo Robots · vídeos de Isaac Lab: Enactic (Apache 2.0) · mallas de MicroDuck: Pollen Robotics (CC BY-NC-SA 4.0) · fotos de hardware abierto</span>
+          <span>Figuras de mis repositorios · cámaras de datasets de Bravo Robots · vídeos de Isaac Lab: Enactic (Apache 2.0) · mallas de MicroDuck: Pollen Robotics (CC BY-NC-SA 4.0) · texturas de Poly Haven (CC0) · fotos de hardware abierto</span>
         </footer>
       </section>
 
