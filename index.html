@@ -3,15 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="David Falcón Pérez. IA aplicada y robótica física: aprendizaje robótico, simulación, visión, modelos locales y RAG.">
+<meta name="description" content="David Falcón Pérez. IA aplicada y robótica física: del simulador al robot. Líneas de trabajo, laboratorio, competencias, proyectos y formación con Bravo Robots.">
 <link rel="canonical" href="https://david2526ia.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://david2526ia.github.io/">
 <meta property="og:title" content="David Falcón Pérez · IA y robótica">
-<meta property="og:description" content="David Falcón Pérez. IA aplicada y robótica física: aprendizaje robótico, simulación, visión, modelos locales y RAG.">
+<meta property="og:description" content="David Falcón Pérez. IA aplicada y robótica física: del simulador al robot. Líneas de trabajo, laboratorio, competencias, proyectos y formación con Bravo Robots.">
 <meta property="og:image" content="https://david2526ia.github.io/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>David Falcón Pérez</title>
@@ -282,10 +280,81 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
   .row .tr { grid-column: 1 / -1; }
   section { padding-block: 2.4rem; }
 }
+
+/* ---------- V2: estructura de plataforma (rutas, laboratorio, mapa de competencias) ---------- */
+.strip { border-bottom: 1px solid var(--line); padding: 1rem clamp(1.3rem, 3.2vw, 2.8rem); display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+.strip b { font-weight: 500; letter-spacing: .16em; text-transform: uppercase; font-size: .6rem; color: var(--brass-hi); margin-right: .4rem; }
+.strip span { color: var(--ink-2); letter-spacing: .02em; }
+.lead { max-width: 62ch; margin: -.6rem 0 1.6rem; color: var(--ink-2); }
+.paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.path { background: var(--bg-2); padding: 1.3rem 1.2rem 1.15rem; display: flex; flex-direction: column; gap: .7rem; transition: background .2s; min-height: 17rem; }
+.path:hover { background: #17130c; }
+.path .tg { font-family: var(--mono); font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-hi); }
+.path h3 { font-size: 1.3rem; text-transform: uppercase; }
+.path p { font-size: .85rem; color: var(--ink-2); line-height: 1.6; }
+.path .mt { margin-top: auto; font-family: var(--mono); font-size: .64rem; color: var(--muted); line-height: 1.7; border-top: 1px solid var(--line); padding-top: .7rem; }
+.path .go { font-family: var(--mono); font-size: .7rem; color: var(--ink); display: flex; justify-content: space-between; }
+.path:hover .go { color: var(--brass-hi); }
+@media (max-width: 1100px) { .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .paths { grid-template-columns: minmax(0, 1fr); } .path { min-height: 0; } }
+.lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: start; }
+.lab video { width: 100%; border: 1px solid var(--line); background: #000; }
+.lab .vc { font-family: var(--mono); font-size: .63rem; color: var(--muted); margin-top: .6rem; }
+.feat { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.feat div { border-bottom: 1px solid var(--line); padding: 1rem 0; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .4rem; }
+.feat i { font-style: normal; font-family: var(--mono); font-size: .66rem; color: var(--brass-hi); padding-top: .25rem; }
+.feat h3 { font-size: 1.08rem; text-transform: uppercase; margin-bottom: .35rem; }
+.feat p { font-size: .87rem; }
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.curr { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); border: 1px solid var(--line); background: var(--bg-2); }
+.curr .areas { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.curr button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; padding: .78rem 1rem; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; font-family: var(--mono); font-size: .76rem; color: var(--muted); transition: color .16s, background .16s, border-color .16s; }
+.curr button:last-child { border-bottom: none; }
+.curr button i { font-style: normal; font-size: .6rem; opacity: .55; }
+.curr button em { font-style: normal; font-size: .62rem; color: var(--muted); }
+.curr button:hover { color: var(--ink); background: rgba(233, 169, 63, .05); }
+.curr button[aria-selected="true"] { color: var(--ink); background: rgba(233, 169, 63, .1); border-left-color: var(--brass-hi); }
+.curr button:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: -2px; }
+.curr .detail { padding: 1.5rem clamp(1.1rem, 2.4vw, 1.8rem); }
+.curr .detail h3 { font-size: 1.5rem; text-transform: uppercase; }
+.curr .detail .dp { margin: .8rem 0 1.1rem; font-size: .9rem; max-width: 52ch; }
+.curr .detail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.curr .detail li { font-family: var(--mono); font-size: .72rem; color: var(--ink); border: 1px solid var(--line-2); padding: .32rem .6rem; background: var(--bg); }
+.curr .detail .gt { display: inline-block; margin-top: 1.3rem; font-family: var(--mono); font-size: .72rem; color: var(--brass-hi); border-bottom: 1px solid var(--brass-deep); }
+.curr .detail .gt:hover { border-bottom-color: var(--brass-hi); }
+.curr .outcome { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: .9rem 1.2rem; font-family: var(--mono); font-size: .68rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; justify-content: space-between; }
+.curr .outcome b { color: var(--brass-hi); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: .6rem; }
+@media (max-width: 760px) { .curr { grid-template-columns: minmax(0, 1fr); } .curr .areas { border-right: none; border-bottom: 1px solid var(--line); } }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.4rem; counter-reset: st; }
+.steps div { background: var(--bg-2); padding: 1rem 1rem 1.1rem; counter-increment: st; }
+.steps div::before { content: "FASE " counter(st); font-family: var(--mono); font-size: .56rem; letter-spacing: .18em; color: var(--brass-hi); }
+.steps h3 { font-size: 1rem; text-transform: uppercase; margin: .45rem 0 .4rem; }
+.steps p { font-size: .8rem; line-height: 1.55; }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.6rem; margin-top: 2rem; font-family: var(--mono); font-size: .72rem; }
+.fcols h4 { margin: 0 0 .7rem; font-weight: 500; font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-hi); }
+.fcols a { display: block; padding: .22rem 0; color: var(--ink-2); transition: color .16s; }
+.fcols a:hover { color: var(--brass-hi); }
+@media (max-width: 760px) { .fcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vtag { position: fixed; right: 14px; bottom: 14px; z-index: 30; font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; color: var(--ink-2); background: rgba(16, 16, 17, .92); border: 1px solid var(--line-2); padding: .4rem .7rem; }
+.vtag:hover { color: var(--brass-hi); border-color: var(--brass); }
+
+.subh { font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-hi); display: flex; gap: 1rem; align-items: center; margin: 2.6rem 0 1.1rem; }
+.subh::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.stack2 { display: grid; gap: 1px; background: var(--line); }
+.stack2 > div { position: relative; background: #000; overflow: hidden; }
+.stack2 video, .stack2 img { width: 100%; display: block; aspect-ratio: 8 / 3; object-fit: cover; }
+.stack2 .tag { position: absolute; left: .6rem; bottom: .6rem; font-family: var(--mono); font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10, 10, 11, .78); border: 1px solid var(--line-2); color: var(--ink); padding: .22rem .5rem; }
+.strip1 { background: #000; }
+.strip1 img { width: 100%; display: block; }
+.duom.cad img, .duom.cad video { aspect-ratio: 3 / 2; }
+.new { display: inline-block; font-family: var(--mono); font-size: .52rem; letter-spacing: .14em; border: 1px solid var(--brass); color: var(--brass-hi); padding: .08rem .4rem; margin-left: .6rem; vertical-align: middle; }
 </style>
 
 </head>
 <body>
+<a class="vtag" href="v1/">← versión anterior</a>
 <div id="progress"><i></i></div>
 
 <div class="shell">
@@ -299,13 +368,15 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
     <nav aria-label="Secciones">
       <a href="#portada"><i>00</i> Portada</a>
       <a href="#perfil"><i>01</i> Perfil</a>
-      <a href="#trabajo"><i>02</i> Trabajo</a>
-      <a href="#simulacion"><i>03</i> Simulación</a>
-      <a href="#robots"><i>04</i> Robots</a>
-      <a href="#repos"><i>05</i> Repositorios</a>
-      <a href="#abierto"><i>06</i> Open source</a>
-      <a href="#talleres"><i>07</i> Talleres</a>
-      <a href="#stack"><i>08</i> Stack</a>
+      <a href="#lineas"><i>02</i> Líneas de trabajo</a>
+      <a href="#laboratorio"><i>03</i> Laboratorio</a>
+      <a href="#competencias"><i>04</i> Competencias</a>
+      <a href="#trabajo"><i>05</i> Proyectos</a>
+      <a href="#simulacion"><i>06</i> Simulación</a>
+      <a href="#robots"><i>07</i> Robots</a>
+      <a href="#repos"><i>08</i> Repositorios</a>
+      <a href="#abierto"><i>09</i> Open source</a>
+      <a href="#talleres"><i>10</i> Formación</a>
     </nav>
     <div class="out">
       <a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn <em>↗</em></a>
@@ -321,9 +392,9 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       <div class="in">
         <div>
           <div class="kick"><b>IA aplicada</b> robótica física · modelos abiertos · local-first</div>
-          <h2>Sistemas de IA que acaban <em>sobre un robot</em></h2>
+          <h2>Del simulador <em>al robot</em>. IA que se ejecuta.</h2>
           <p class="sub">Datos, entrenamiento, evaluación y puesta en marcha. Políticas aprendidas con LeRobot, simulación y sim-to-real, visión artificial y LLM locales con RAG y fine-tuning.</p>
-          <div class="who"><a class="main" href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="who"><a class="main" href="#lineas">Ver líneas de trabajo ↓</a><a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </div>
       <canvas id="flow" role="img" aria-label="Animación: muestras de ruido que se ordenan en trayectorias de acción que rodean un obstáculo hasta un objetivo"></canvas>
@@ -331,11 +402,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
     </header>
 
     <div class="kpi">
-      <div><div class="n">38</div><span class="l">Repos propios en GitHub</span></div>
+      <div><div class="n">46</div><span class="l">Repos públicos en GitHub</span></div>
       <div><div class="n">33</div><span class="l">Modelos en Bravo Robots</span></div>
       <div><div class="n">43</div><span class="l">Datasets en Bravo Robots</span></div>
       <div><div class="n">3</div><span class="l">Apps de Reachy Mini</span></div>
     </div>
+
+        <div class="strip" aria-label="Herramientas con las que trabajo"><b>Trabajo con</b><span>LeRobot</span><span>NVIDIA Isaac Lab</span><span>MuJoCo</span><span>ROS 2</span><span>PyTorch</span><span>Hugging Face</span><span>llama.cpp</span><span>OpenCV</span><span>Docker</span></div>
 
     <div class="pad">
 
@@ -354,8 +427,47 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
         </div>
       </section>
 
+            <section id="lineas">
+        <div class="sh"><span class="ix">02</span><h2>Líneas de trabajo</h2></div>
+        <p class="lead">Cuatro frentes que se alimentan entre sí: lo que se aprende en simulación se prueba en el robot, y lo que se enseña en un taller sale del laboratorio.</p>
+        <div class="paths">
+          <a class="path" href="#trabajo"><span class="tg">Desarrollo · IA + robótica</span><h3>De los datos al robot</h3><p>Datasets, políticas ACT y SmolVLA, visión aplicada e integración con el hardware. Proyectos de principio a fin.</p><div class="mt">SAM 2, mando por gestos, RGB-D, inspección<br>Modelos y datasets publicados en abierto</div><div class="go"><span>Ver proyectos</span><span>→</span></div></a>
+          <a class="path" href="#simulacion"><span class="tg">Investigación · simulación</span><h3>Simular antes de tocar el robot</h3><p>Gemelos digitales, aprendizaje por refuerzo y evaluación repetida de cada política antes del paso a la realidad.</p><div class="mt">MuJoCo · Isaac Lab · PPO<br>Gecko, Tria, rovers, XLeRobot, MicroDuck</div><div class="go"><span>Ver simulación</span><span>→</span></div></a>
+          <a class="path" href="#competencias"><span class="tg">LLM · agentes · local-first</span><h3>IA agéntica con modelos locales</h3><p>Modelos abiertos en local, RAG y fine-tuning propios, con la recuperación medida en vez de estimada.</p><div class="mt">llama.cpp · Unsloth · RAG<br>Voz y diálogo en robots sociales</div><div class="go"><span>Ver competencias</span><span>→</span></div></a>
+          <a class="path" href="#talleres"><span class="tg">Formación · con Bravo Robots</span><h3>Talleres y mentoría</h3><p>Workshops de IA, aprendizaje por refuerzo y robótica con el robot sobre la mesa, y mentoría de equipos en hackathons.</p><div class="mt">3 eventos en 2026<br>Robotekin · Euskal Encounter · Upskill</div><div class="go"><span>Ver formación</span><span>→</span></div></a>
+        </div>
+      </section>
+
+      <section id="laboratorio">
+        <div class="sh"><span class="ix">03</span><h2>Laboratorio</h2></div>
+        <div class="lab">
+          <figure>
+            <video src="img/lab-pickplace.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Brazo robótico ejecutando una tarea de pick and place en el laboratorio"></video>
+            <figcaption class="vc">Pick and place en el laboratorio de Bravo Robots.</figcaption>
+          </figure>
+          <div>
+            <p class="prose" style="margin-bottom:1.1rem">El laboratorio es el entorno de desarrollo donde mejor trabajo: todo el ciclo en el mismo sitio, del dato crudo a la política corriendo en el robot.</p>
+            <div class="feat">
+              <div><i>01</i><span><h3>Entornos reproducibles</h3><p>Docker, Ubuntu y entornos fijados para que un entrenamiento o una demo se repita en otra máquina.</p></span></div>
+              <div><i>02</i><span><h3>Simulación y gemelos digitales</h3><p>MuJoCo e Isaac Lab con los mismos modelos del robot real, y evaluación en cientos de episodios.</p></span></div>
+              <div><i>03</i><span><h3>Robots reales</h3><p>SO-101, LeKiwi, OpenArm, Reachy Mini, XLeRobot y reBot Arm B601, con teleoperación y calibración.</p></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="competencias">
+        <div class="sh"><span class="ix">04</span><h2>Competencias</h2></div>
+        <p class="lead">Mapa de lo que uso a diario, por áreas. Elige un área para ver las herramientas y dónde aparece en esta página.</p>
+        <div class="curr" id="curr">
+          <div class="areas" role="tablist" aria-label="Áreas"></div>
+          <div class="detail" role="tabpanel" aria-live="polite"></div>
+          <div class="outcome"><span><b>Resultado</b> &nbsp; Sistemas completos: datos → modelo → simulación → robot</span><span id="cnt"></span></div>
+        </div>
+      </section>
+
       <section id="trabajo">
-        <div class="sh"><span class="ix">02</span><h2>Trabajo</h2></div>
+        <div class="sh"><span class="ix">05</span><h2>Proyectos</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">Cada proyecto con su material: vídeo de simulación, figuras de evaluación y muestras de dataset.</p>
 
         <article class="plate">
@@ -461,10 +573,68 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
             </div>
           </div>
         </article>
+              <div class="subh">Manipulación, percepción e inspección · dic 2026</div>
+
+        <article class="plate">
+          <div class="media">
+            <div class="stack2">
+              <div><video src="img/g10-agarre.mp4" autoplay muted loop playsinline preload="metadata" aria-label="OpenArm v2 recogiendo una pieza con la apertura original y con la reducida"></video><span class="tag">Agarre con piezas cercanas</span></div>
+              <div><video src="img/g10-correccion.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Comparativa de la corrección visual XY con OpenArm v2 y SO-101"></video><span class="tag">Corrección visual XY</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">G10 · SAM 2.1 · MuJoCo</div><h3>Recogida y depósito guiados por clic<span class="new">NUEVO</span></h3></div>
+            <div><p>Eliges una pieza en la cámara y dos brazos simulados, SO-101 y OpenArm v2, la recogen y la depositan. El sistema sigue la pieza con SAM 2.1, corrige la trayectoria antes del agarre si se mueve y comprueba el depósito con la cámara. Si pierde la pieza, se retira, vuelve a observar y pide otro clic.</p></div>
+            <div><div class="spec"><b>208 intentos</b> en 52 condiciones<br><b>Depósitos</b> 25/52 → 44/52<br><b>252 ciclos</b> 45/80 → 80/80 con la pieza movida<br><b>Cubos</b> simulados de 30 mm</div><a class="go" href="https://github.com/david2526IA/sam2-robot-manipulation" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="duom cad">
+              <div><video src="img/g15-ciclo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="SO-101 simulado recogiendo un cubo y depositándolo en su alojamiento en MuJoCo"></video><span class="tag">Ciclo en MuJoCo</span></div>
+              <div><img src="img/g15-conjunto.jpg" alt="Célula CAD R02 con el brazo SO-101, el cubo y los alojamientos" loading="lazy"><span class="tag">Célula CAD R02</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">G15 R02 · mando por gestos</div><h3>SO-101 teleoperado con la mano<span class="new">NUEVO</span></h3></div>
+            <div><p>Una célula CAD, un SO-101 en MuJoCo y un mando por gestos de la mano con MediaPipe. La tarea es recoger un cubo de 30 mm en A y dejarlo en un alojamiento de 32 mm en B. Los vídeos del repositorio sincronizan la mano real con las cámaras simuladas; aquí enseño solo el ciclo simulado.</p></div>
+            <div><div class="spec"><b>Ajuste del depósito</b> 13/16 → 16/16<br><b>Sensibilidad</b> 67/67 ciclos, 66 poses<br><b>Cubo</b> a 0,88 mm del centro<br><b>Estado</b> solo simulación</div><a class="go" href="https://github.com/david2526IA/g15-so101-teleoperacion-gestual-agarre-deposito" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="trio wide">
+              <div><video src="img/g19-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Consola que reconstruye un mapa 3D semántico a partir de vistas RGB-D simuladas"></video><span class="tag">Reconstrucción</span></div>
+              <div><img src="img/g19-consola.jpg" alt="Consola local del banco G19 con la trayectoria completada" loading="lazy"><span class="tag">Consola local</span></div>
+              <div><img src="img/g19-clases.jpg" alt="Escena sintética RGB, profundidad y clases predichas" loading="lazy"><span class="tag">RGB · profundidad · clases</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">G19 · RGB-D multivista</div><h3>Mapas 3D semánticos y seguimiento de objetos<span class="new">NUEVO</span></h3></div>
+            <div><p>Reconstruye superficies 3D etiquetadas a partir de vistas RGB-D simuladas y publica los mapas de instancias en ROS 2. Afinar las propuestas de color con SAM 2 mejora la geometría del mapa. Incluye una consola local para lanzar la trayectoria y girar el resultado.</p></div>
+            <div><div class="spec"><b>20 escenas</b> muestreadas aparte<br><b>IoU de vóxel</b> 0,836 → 0,912<br><b>Salida</b> mapas de instancias en ROS 2<br><b>Estado</b> solo simulación</div><a class="go" href="https://github.com/david2526IA/mapeo-3d-semantico-y-seguimiento-de-objetos-rgbd-multivista" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="duom sim">
+              <div><video src="img/g13-estacion.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Estación simulada que inspecciona una placa en una cinta y rechaza las piezas defectuosas"></video><span class="tag">Estación de inspección</span></div>
+              <div><img src="img/g13-estudio.jpg" alt="Interfaz del estudio con detectores, iluminación y monitor de deriva" loading="lazy"><span class="tag">Interfaz del estudio</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">G13 · inspección visual</div><h3>Estación con rechazo automático<span class="new">NUEVO</span></h3></div>
+            <div><p>Una placa avanza por una cinta en MuJoCo, una cámara cenital la captura, el inspector decide y un empujador aparta las defectuosas. El estudio, preregistrado dentro del repositorio, compara tres detectores y cuatro correcciones de iluminación, y un monitor de deriva puede detener la decisión cuando cambian las condiciones de imagen.</p></div>
+            <div><div class="spec"><b>Réplicas</b> 5 · 5.000 piezas de prueba<br><b>Detector estadístico</b> +12,48 puntos de recall frente al de diferencia<br><b>Estado</b> solo simulación</div><a class="go" href="https://github.com/david2526IA/ai-visual-quality-inspection" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
       </section>
 
       <section id="simulacion">
-        <div class="sh"><span class="ix">03</span><h2>Simulación</h2></div>
+        <div class="sh"><span class="ix">06</span><h2>Simulación</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">Donde paso buena parte del tiempo: modelar el robot, montar el escenario y medir las políticas antes de pensar en el hardware.</p>
 
         <article class="plate">
@@ -512,10 +682,41 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
             <div><div class="spec"><b>Explorador</b> 46/48 (ref. visual 29/48)<br><b>Portero</b> 43/50 (reactivo 33/50)<br><b>Base</b> 16/16 posiciones nuevas<br><b>Escolta</b> 30/30 episodios<br><b>Repositorios</b> privados</div></div>
           </div>
         </article>
+              <div class="subh">Rovers, robot paralelo y trípode · nov–dic 2026</div>
+
+        <article class="plate">
+          <div class="media">
+            <div class="trio wide">
+              <div><video src="img/rover-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Rover diferencial Bravo Rover G11 siguiendo una trayectoria de ROS 2 en Blender"></video><span class="tag">Rover G11</span></div>
+              <div><video src="img/trail-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Rover 4x4 Trail 4 cruzando un resalto con la suspensión animada desde MuJoCo"></video><span class="tag">Trail 4</span></div>
+              <div><video src="img/delta-demo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Robot delta recogiendo una pieza, rodeando un deflector y soltándola"></video><span class="tag">Delta</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">CAD · MuJoCo · ROS 2 Jazzy · Blender</div><h3>Bravo Rover, Trail 4 y Delta<span class="new">NUEVO</span></h3></div>
+            <div><p>Tres robots diseñados desde cero en CAD y probados en simulación. El rover diferencial mapea y navega con SLAM Toolbox y Nav2. El Trail 4, un 4×4 con suspensión independiente, se mide contra resaltos de altura creciente. El Delta, un robot paralelo de sobremesa, recoge con ventosa y rodea un deflector.</p></div>
+            <div><div class="spec"><b>Rover</b> 17/17 objetivos en 2D<br><b>Trail 4</b> resaltos hasta 30 mm, 3/3 pasadas<br><b>Delta</b> rodeo 16/16 sin contactos, recta con contacto 16/16<br><b>Estado</b> solo simulación</div><a class="go" href="https://github.com/david2526IA/bravo-rover-ros2" target="_blank" rel="noopener">Rover ↗</a> <a class="go" href="https://github.com/david2526IA/bravo-trail-4" target="_blank" rel="noopener">Trail 4 ↗</a> <a class="go" href="https://github.com/david2526IA/bravo-delta" target="_blank" rel="noopener">Delta ↗</a></div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="media">
+            <div class="trio">
+              <div><img src="img/tria-gesto.jpg" alt="Robot Tria con un brazo elevado en una pose de estudio" loading="lazy"><span class="tag">Modelo</span></div>
+              <div><video src="img/tria-continuo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tria deslizándose con contacto continuo en MuJoCo"></video><span class="tag">Contacto continuo</span></div>
+              <div><video src="img/tria-rampa.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Tria rodando con los brazos plegados por una rampa de 28 grados"></video><span class="tag">Rodadura en rampa</span></div>
+            </div>
+          </div>
+          <div class="bar">
+            <div><div class="k">Diseño propio · CAD · URDF · MuJoCo</div><h3>Tria, trípode esférico<span class="new">NUEVO</span></h3></div>
+            <div><p>Carcasa esférica de 142 mm con tres brazos radiales de tres articulaciones y manos de tres dedos, diseñada en CAD y simulada en MuJoCo, con un agente de refuerzo tabular para la rodadura. Proyecto de aficionado inspirado en el Dwarf Gekko de Metal Gear Solid, marca de Konami, sin afiliación.</p></div>
+            <div><div class="spec"><b>Carcasa</b> 142 mm, brazos a 120°<br><b>Rampa 28°</b> 2,43 m en 2,8 s plegado<br><b>Estado</b> solo simulación</div><a class="go" href="https://github.com/david2526IA/tripode-tria-mujoco" target="_blank" rel="noopener">Repositorio ↗</a></div>
+          </div>
+        </article>
       </section>
 
       <section id="robots">
-        <div class="sh"><span class="ix">04</span><h2>Robots</h2></div>
+        <div class="sh"><span class="ix">07</span><h2>Robots</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">Plataformas abiertas y brazos de laboratorio sobre los que teleopero, grabo datasets, entreno políticas y pongo en marcha.</p>
         <div class="robots">
           <figure class="rb">
@@ -545,7 +746,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="repos">
-        <div class="sh"><span class="ix">05</span><h2>Repositorios</h2></div>
+        <div class="sh"><span class="ix">08</span><h2>Repositorios</h2></div>
         <div class="filters" role="group" aria-label="Filtrar por área">
           <button type="button" data-f="all" aria-pressed="true">Todos</button>
           <button type="button" data-f="rob" aria-pressed="false">Robótica</button>
@@ -554,11 +755,19 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
           <button type="button" data-f="dat" aria-pressed="false">Datos</button>
         </div>
         <div class="panel">
-          <div class="ph"><span>github.com/david2526IA</span><b>18 proyectos propios</b></div>
+          <div class="ph"><span>github.com/david2526IA</span><b>26 proyectos propios</b></div>
           <div class="tscroll">
             <table>
               <thead><tr><th>Proyecto</th><th>Qué hace</th><th>Tecnologías</th><th>Licencia</th></tr></thead>
               <tbody id="repotable">
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/sam2-robot-manipulation" target="_blank" rel="noopener">sam2-robot-manipulation</a></td><td>Recogida y depósito en MuJoCo con SAM 2.1, SO-101 y OpenArm v2.</td><td class="dim">MuJoCo · SAM 2.1</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/g15-so101-teleoperacion-gestual-agarre-deposito" target="_blank" rel="noopener">g15-so101-teleoperacion-gestual-agarre-deposito</a></td><td>SO-101 teleoperado por gestos de la mano, con célula CAD.</td><td class="dim">MuJoCo · MediaPipe</td><td class="dim">—</td></tr>
+                <tr data-c="vis"><td class="m"><a href="https://github.com/david2526IA/mapeo-3d-semantico-y-seguimiento-de-objetos-rgbd-multivista" target="_blank" rel="noopener">mapeo-3d-semantico-y-seguimiento-de-objetos-rgbd-multivista</a></td><td>Mapas 3D semánticos y seguimiento de objetos con RGB-D multivista.</td><td class="dim">ROS 2 · SAM 2</td><td class="dim">MIT</td></tr>
+                <tr data-c="vis"><td class="m"><a href="https://github.com/david2526IA/ai-visual-quality-inspection" target="_blank" rel="noopener">ai-visual-quality-inspection</a></td><td>Estación de inspección visual simulada con rechazo automático.</td><td class="dim">MuJoCo · OpenCV</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/bravo-rover-ros2" target="_blank" rel="noopener">bravo-rover-ros2</a></td><td>Rover diferencial con ROS 2, SLAM Toolbox y Nav2.</td><td class="dim">ROS 2 · MuJoCo</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/bravo-trail-4" target="_blank" rel="noopener">bravo-trail-4</a></td><td>Rover 4×4 con suspensión independiente y ensayo de resaltos.</td><td class="dim">ROS 2 · MuJoCo</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/bravo-delta" target="_blank" rel="noopener">bravo-delta</a></td><td>Robot paralelo de sobremesa con rodeo de obstáculo.</td><td class="dim">MuJoCo · FreeCAD</td><td class="dim">MIT</td></tr>
+                <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/tripode-tria-mujoco" target="_blank" rel="noopener">tripode-tria-mujoco</a></td><td>Trípode esférico propio en CAD, URDF y MuJoCo.</td><td class="dim">MuJoCo · URDF</td><td class="dim">MIT</td></tr>
                 <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/robot-trajectory-guard" target="_blank" rel="noopener">robot-trajectory-guard</a></td><td>Valida trayectorias articulares offline antes de llegar al hardware.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
                 <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/vision-guided-manipulation" target="_blank" rel="noopener">vision-guided-manipulation</a></td><td>Visión y planificación de agarre 2D con seguridad, validada en simulación.</td><td class="dim">OpenCV</td><td class="dim">MIT</td></tr>
                 <tr data-c="rob"><td class="m"><a href="https://github.com/david2526IA/workcell-layout-checker" target="_blank" rel="noopener">workcell-layout-checker</a></td><td>Comprobación explicable de separaciones en layouts de células robóticas.</td><td class="dim">Python</td><td class="dim">MIT</td></tr>
@@ -584,7 +793,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="abierto">
-        <div class="sh"><span class="ix">06</span><h2>Open source</h2></div>
+        <div class="sh"><span class="ix">09</span><h2>Open source</h2></div>
         <p class="lede" style="margin-bottom:1.5rem">En <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener" style="color:var(--brass-hi)">BravoRobots</a>, la organización del laboratorio en Hugging Face, se publican políticas entrenadas con LeRobot, datasets de teleoperación y apps para Reachy Mini. Las cifras son del conjunto de la organización.</p>
 
         <div class="panel" style="margin-bottom:1.2rem">
@@ -618,7 +827,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
       </section>
 
       <section id="talleres">
-        <div class="sh"><span class="ix">07</span><h2>Talleres y hackathons</h2></div>
+        <div class="sh"><span class="ix">10</span><h2>Formación, talleres y hackathons</h2></div>
         <div class="two">
           <div class="prose">
             <p>Con <strong>Bravo Robots</strong> doy talleres y workshops de IA, aprendizaje por refuerzo y robótica, y ejerzo de ponente y mentor en hackathons.</p>
@@ -629,6 +838,14 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
             <p>Formación y mentoría en <em>IA, aprendizaje por refuerzo y robótica</em>, con hardware abierto y modelos que se publican.</p>
             <span class="src">Bravo Robots</span>
           </div>
+        </div>
+
+                <div class="steps" aria-label="Itinerario típico de un taller">
+          <div><h3>Calibrar</h3><p>El robot se monta, se calibra y se comprueba que cada articulación responde.</p></div>
+          <div><h3>Teleoperar</h3><p>Los asistentes controlan el brazo con un líder y aprenden qué hace buena una demostración.</p></div>
+          <div><h3>Grabar</h3><p>Cada equipo graba su propio dataset con cámaras y estados sincronizados.</p></div>
+          <div><h3>Entrenar</h3><p>Se entrena una política con LeRobot sobre ese dataset y se vigila que converja.</p></div>
+          <div><h3>Evaluar</h3><p>La política se ejecuta en el robot y se mide cuántas veces repite el gesto.</p></div>
         </div>
 
         <div style="margin-top:1.4rem">
@@ -651,21 +868,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
         </div>
       </section>
 
-      <section id="stack">
-        <div class="sh"><span class="ix">08</span><h2>Stack</h2></div>
-        <dl class="stk">
-          <dt>Aprendizaje</dt><dd>PyTorch · LeRobot · ACT · SmolVLA · PPO · fine-tuning de modelos abiertos · ONNX · Unsloth</dd>
-          <dt>LLM y agentes</dt><dd>Modelos locales · IA agéntica · RAG · llama.cpp · Hugging Face · evaluación de recuperación</dd>
-          <dt>Visión</dt><dd>OpenCV · YOLO · calidad y auditoría de datasets · acuerdo entre anotadores</dd>
-          <dt>Simulación</dt><dd>MuJoCo · NVIDIA Isaac Lab · Blender · gemelos digitales · sim-to-real</dd>
-          <dt>Robótica</dt><dd>ROS 2 · teleoperación · calibración · integración de sensores</dd>
-          <dt>Datos</dt><dd>Python · FastAPI · DuckDB · Parquet · PostgreSQL · SQLite · Spark · Apache Hadoop · AWS</dd>
-          <dt>Plataforma</dt><dd>Docker · Git · Ubuntu · MLOps · observabilidad · pruebas automatizadas</dd>
-          <dt>Industrial</dt><dd>TIA Portal · ABB RobotStudio y RAPID · AutoCAD · Fusion</dd>
-        </dl>
-      </section>
-
-      <section id="contacto">
+            <section id="contacto">
         <div class="cta">
           <div>
             <h2>Robots que funcionan <i>fuera</i> del laboratorio</h2>
@@ -677,6 +880,12 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
             <a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face <span>BravoRobots ↗</span></a>
             <a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab <span>Bravo Robots ↗</span></a>
           </div>
+        </div>
+                <div class="fcols">
+          <div><h4>Trabajo</h4><a href="#trabajo">Proyectos</a><a href="#simulacion">Simulación</a><a href="#robots">Robots</a><a href="#repos">Repositorios</a></div>
+          <div><h4>Open source</h4><a href="#abierto">Modelos y datasets</a><a href="https://huggingface.co/BravoRobots" target="_blank" rel="noopener">Hugging Face ↗</a><a href="https://github.com/Bravo-Robots" target="_blank" rel="noopener">Lab en GitHub ↗</a></div>
+          <div><h4>Formación</h4><a href="#talleres">Talleres y hackathons</a><a href="#competencias">Mapa de competencias</a></div>
+          <div><h4>Perfil</h4><a href="https://www.linkedin.com/in/david-falcon-perez-7614a2423/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/david2526IA" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
         <footer>
           <span>David Falcón Pérez · IA aplicada y robótica física</span>
@@ -733,6 +942,39 @@ footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.4rem; font-f
     });
   }
   if (reduce) { fill(); } else { setTimeout(fill, 220); }
+})();
+</script>
+<script id="currjs">
+(function(){
+  var A = [
+    ["Fundamentos", "Base de ingeniería de software sobre la que se apoya todo lo demás.", ["Python","Linux / Ubuntu","Git","Docker","FastAPI","Pruebas automatizadas"], "#repos", "Ver repositorios"],
+    ["Aprendizaje robótico", "Políticas aprendidas a partir de demostraciones y por refuerzo, evaluadas con protocolo.", ["PyTorch","LeRobot","ACT","SmolVLA","PPO","SAM 2.1","ONNX"], "#trabajo", "Ver proyectos"],
+    ["LLM y agentes", "Modelos abiertos en local, con recuperación y ajuste propios.", ["Modelos locales","IA agéntica","RAG","llama.cpp","Fine-tuning (Unsloth)","Evaluación de recuperación"], "#repos", "Ver repositorios"],
+    ["Visión", "Percepción para el robot y control de calidad de los datos.", ["OpenCV","YOLO","SAM 2.1","RGB-D multivista","MediaPipe","Auditoría de datasets","Acuerdo entre anotadores"], "#trabajo", "Ver lo que ve el robot"],
+    ["Simulación", "Gemelos digitales y entornos de entrenamiento y evaluación.", ["MuJoCo","NVIDIA Isaac Lab","Blender","FreeCAD","Gemelos digitales","Sim-to-real"], "#simulacion", "Ver simulación"],
+    ["Robótica", "Del brazo calibrado a la integración de sensores.", ["ROS 2 Jazzy","Nav2","SLAM Toolbox","Teleoperación","Calibración","Integración de sensores"], "#robots", "Ver robots"],
+    ["Datos y plataforma", "Almacenar, mover y vigilar los datos y los modelos.", ["DuckDB","Parquet","PostgreSQL","SQLite","Spark","Apache Hadoop","AWS","MLOps","Observabilidad"], "#abierto", "Ver open source"],
+    ["Industrial", "Procedencia en automatización industrial.", ["TIA Portal","ABB RobotStudio y RAPID","AutoCAD","Fusion"], "#perfil", "Ver perfil"]
+  ];
+  var root = document.getElementById("curr"); if (!root) return;
+  var list = root.querySelector(".areas"), det = root.querySelector(".detail"), total = 0, btns = [];
+  A.forEach(function(a, i){ total += a[2].length;
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab");
+    b.innerHTML = "<i>0" + (i + 1) + "</i><span>" + a[0] + "</span><em>" + a[2].length + "</em>";
+    b.addEventListener("click", function(){ show(i); });
+    b.addEventListener("keydown", function(e){ if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); var n = (i + (e.key === "ArrowDown" ? 1 : A.length - 1)) % A.length; show(n); btns[n].focus(); } });
+    list.appendChild(b); btns.push(b); });
+  document.getElementById("cnt").textContent = A.length + " áreas · " + total + " herramientas";
+  function show(i){
+    btns.forEach(function(b, k){ b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; });
+    var a = A[i]; det.innerHTML = "";
+    var h = document.createElement("h3"); h.textContent = a[0];
+    var p = document.createElement("p"); p.className = "dp"; p.textContent = a[1];
+    var ul = document.createElement("ul"); a[2].forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var g = document.createElement("a"); g.className = "gt"; g.href = a[3]; g.textContent = a[4] + " →";
+    det.append(h, p, ul, g);
+  }
+  show(0);
 })();
 </script>
 <script id="flowjs">
